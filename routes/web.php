@@ -82,8 +82,10 @@ Route::middleware(['auth', 'role:user'])->prefix('user')->name('user.')->group(f
     Route::get('kehadiran-siswa', [User\KehadiranSiswaController::class, 'index'])->name('kehadiransiswa.index');
     Route::post('kehadiran-siswa', [User\KehadiranSiswaController::class, 'store'])->name('kehadiransiswa.store');
     Route::get('kehadiran-siswa/rekap', [User\KehadiranSiswaController::class, 'rekap'])->name('kehadiransiswa.rekap');
+});
 
-    // Modul Baru: Data Siswa & Import/Export Excel + Absensi 1-Klik
+// Modul Baru: Data Siswa & Import/Export Excel + Absensi 1-Klik (Admin & Guru)
+Route::middleware(['auth', 'role:admin,user'])->prefix('user')->name('user.')->group(function () {
     Route::get('students/template', [User\StudentController::class, 'downloadTemplate'])->name('students.template');
     Route::post('students/import', [User\StudentController::class, 'import'])->name('students.import');
     Route::resource('students', User\StudentController::class)->only(['index', 'store', 'update', 'destroy']);
