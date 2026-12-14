@@ -192,6 +192,16 @@
                     <i class="fas fa-grid-2 w-5 text-center text-gold-400 text-sm"></i> 
                     <span>Dashboard Guru</span>
                 </a>
+                <a href="{{ route('user.students.index') }}" 
+                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl transition-all {{ request()->routeIs('user.students.*') ? 'bg-gradient-to-r from-emerald-600 to-nu-600 text-white font-bold shadow-lg shadow-emerald-900/40' : 'text-emerald-100 hover:bg-white/10 hover:text-white' }}">
+                    <i class="fas fa-children w-5 text-center text-sky-300 text-sm"></i> 
+                    <span>Data Siswa</span>
+                </a>
+                <a href="{{ route('user.attendances.index') }}" 
+                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl transition-all {{ request()->routeIs('user.attendances.*') ? 'bg-gradient-to-r from-emerald-600 to-nu-600 text-white font-bold shadow-lg shadow-emerald-900/40' : 'text-emerald-100 hover:bg-white/10 hover:text-white' }}">
+                    <i class="fas fa-calendar-check w-5 text-center text-emerald-300 text-sm"></i> 
+                    <span>Absensi Siswa</span>
+                </a>
                 <a href="{{ route('user.siswa.index') }}" 
                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl transition-all {{ request()->routeIs('user.siswa.*') ? 'bg-gradient-to-r from-emerald-600 to-nu-600 text-white font-bold shadow-lg shadow-emerald-900/40' : 'text-emerald-100 hover:bg-white/10 hover:text-white' }}">
                     <i class="fas fa-children w-5 text-center text-sky-300 text-sm"></i> 
